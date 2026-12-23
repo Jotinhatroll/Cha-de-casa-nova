@@ -352,7 +352,6 @@
     const photo = document.createElement('span');
     photo.className = 'gift-photo';
     const image = document.createElement('img');
-    image.src = product.image;
     image.alt = product.name;
     image.loading = 'lazy';
     image.decoding = 'async';
@@ -361,6 +360,7 @@
       photo.classList.add('image-unavailable');
       image.remove();
     }, { once: true });
+    image.src = product.image;
     const missing = document.createElement('span');
     missing.className = 'photo-missing';
     missing.setAttribute('aria-hidden', 'true');
@@ -423,15 +423,21 @@
       "Kit 2 Jarras De Vidro 1 Litro Com Tampa Suco Água Geladeira Transparente",
       "Jarra Vidro Canelada 1.4 Litros Tampa Inox Suco Chá Água Gelada Mesa  Presente Cozinha Luxo"
     ];
+    const groups = new Map(order.map(category => [category, []]));
+    for (const product of productCatalog) {
+      groups.get(categoryFor(product))?.push(product);
+    }
+    const sections = [];
+    const fragment = document.createDocumentFragment();
     let number = 1;
 
     order.forEach(category => {
-      let products = productCatalog.filter(product => categoryFor(product) === category);
+      const products = groups.get(category);
       if (category === 'Eletrodomésticos') {
-        products = products.sort((a, b) => applianceOrder.indexOf(a.name) - applianceOrder.indexOf(b.name));
+        products.sort((a, b) => applianceOrder.indexOf(a.name) - applianceOrder.indexOf(b.name));
       }
       if (category === 'Mesa posta, copos e pratos') {
-        products = products.sort((a, b) => tablewareOrder.indexOf(a.name) - tablewareOrder.indexOf(b.name));
+        products.sort((a, b) => tablewareOrder.indexOf(a.name) - tablewareOrder.indexOf(b.name));
       }
       if (!products.length) return;
 
@@ -447,10 +453,64 @@
 
       const grid = document.createElement('div');
       grid.className = 'gift-grid';
-      products.forEach(product => grid.append(createProductCard(product, number++)));
+      const cards = products.map(product => {
+        const card = createProductCard(product, number++);
+        grid.append(card);
+        return { card, name: product.name };
+      });
       section.append(heading, grid);
-      groupsRoot.append(section);
+      sections.push({ section, count, cards });
+      fragment.append(section);
     });
+    groupsRoot.append(fragment);
+
+    const empty = document.createElement('p');
+    empty.textContent = 'Todos os presentes já foram escolhidos. Obrigado pelo carinho!';
+    empty.hidden = true;
+    groupsRoot.append(empty);
+
+    let updating = false;
+    async function refreshGifts() {
+      if (updating || document.hidden) return;
+      updating = true;
+      try {
+        const response = await fetch('recebidos.json', {
+          cache: 'no-cache',
+          signal: window.AbortSignal?.timeout?.(10000)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const status = await response.json();
+        if (!status || typeof status !== 'object' || Array.isArray(status) ||
+            !Object.values(status).every(value => typeof value === 'boolean')) {
+          throw new Error('Lista inválida');
+        }
+        let available = 0;
+        for (const { section, count, cards } of sections) {
+          let total = 0;
+          for (const { card, name } of cards) {
+            const taken = status[name] === true;
+            if (card.hidden !== taken) card.hidden = taken;
+            if (taken && card === selectedCard && pixDialog.open) pixDialog.close();
+            if (!taken) total++;
+          }
+          const label = total + (total === 1 ? ' item' : ' itens');
+          if (count.textContent !== label) count.textContent = label;
+          section.hidden = total === 0;
+          available += total;
+        }
+        empty.hidden = available > 0;
+      } catch (error) {
+        console.warn('Não foi possível atualizar os presentes.', error);
+      } finally {
+        updating = false;
+      }
+    }
+
+    if (location.protocol !== 'file:') {
+      refreshGifts();
+      setInterval(refreshGifts, 60000);
+      document.addEventListener('visibilitychange', refreshGifts);
+    }
   }
 
   const pixKey = '16981492681';
@@ -458,10 +518,12 @@
   const pixDialog = document.querySelector('[data-pix-dialog]');
   const pixFeedback = document.querySelector('[data-pix-feedback]');
   let selectedPixGift = '';
+  let selectedCard;
 
   document.addEventListener('click', async event => {
     const pixButton = event.target.closest('[data-pix-gift]');
     if (pixButton) {
+      selectedCard = pixButton.closest('.gift-card');
       selectedPixGift = pixButton.dataset.pixGift;
       document.querySelector('[data-pix-gift-name]').textContent = selectedPixGift;
       document.querySelector('[data-pix-name]').value = '';
