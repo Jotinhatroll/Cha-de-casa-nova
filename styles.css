@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap');
-
 :root {
   color-scheme: light;
   --ink: #393342;
@@ -164,3 +162,5 @@ a, button { font: inherit; }
 }
 @media (max-width: 370px) { .gift-grid { grid-template-columns: 1fr; } .palette { gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+.gift-card[hidden], .gift-group[hidden] { display: none; }
