@@ -391,7 +391,12 @@
     pixButton.type = 'button';
     pixButton.dataset.pixGift = product.name;
     pixButton.textContent = 'Pix + WhatsApp';
-    actions.append(buyLink, pixButton);
+    const purchased = document.createElement('button');
+    purchased.type = 'button';
+    purchased.className = 'gift-buy-link gift-purchased';
+    purchased.dataset.product = product.name;
+    purchased.textContent = 'Já comprei';
+    actions.append(buyLink, pixButton, purchased);
     card.append(link, actions);
     return card;
   }
@@ -468,6 +473,27 @@
     empty.textContent = 'Todos os presentes já foram escolhidos. Obrigado pelo carinho!';
     empty.hidden = true;
     groupsRoot.append(empty);
+
+    const dialog = document.querySelector('[data-purchase]');
+    const confirm = dialog.querySelector('[data-confirm]');
+    const cancel = dialog.querySelector('[data-cancel]');
+    let chosen;
+
+    groupsRoot.addEventListener('click', event => {
+      const button = event.target.closest('.gift-purchased');
+      if (!button) return;
+      chosen = button.dataset.product;
+      dialog.querySelector('[data-product]').textContent = chosen;
+      dialog.showModal();
+    });
+    cancel.addEventListener('click', () => dialog.close());
+    confirm.addEventListener('click', () => {
+      const text = 'Olá, Hellen e Jean! Já comprei o presente: ' + chosen +
+        '. Por favor, atualizem a lista. ❤️';
+      window.open('https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(text),
+        '_blank', 'noopener,noreferrer');
+      dialog.close();
+    });
 
     let updating = false;
     async function refreshGifts() {
