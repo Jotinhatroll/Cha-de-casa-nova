@@ -170,3 +170,9 @@ a, button { font: inherit; }
 .purchase-actions button { font-size: 12px; padding-inline: 16px; }
 [data-purchase] { text-align: center; }
 [data-message] { font-size: 14px; line-height: 1.6; }
+#admin-open[hidden], .pix-dialog [hidden] { display: none; }
+#admin-open { margin: 12px auto; padding-inline: 18px; }
+#admin, [data-purchase] { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+#records article { border-top: 1px solid var(--line); padding: 14px 0; }
+#records button, #exit, #done { padding-inline: 18px; font-size: 12px; }
+#report, #result { margin: 16px 0; }

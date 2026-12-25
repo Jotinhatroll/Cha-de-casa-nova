@@ -62,20 +62,39 @@
           <p class="delivery-feedback" role="status" aria-live="polite" data-address-feedback></p>
         </div>
       </aside>
+      <p data-alert role="status"></p>
       <div class="gift-groups" data-gift-groups></div>
             <div class="closing-quote">“Sim, coisas grandiosas fez o Senhor por nós; por isso estamos alegres.”<span>Salmos 126:3</span></div>
       <button class="share-button" type="button" data-share>Compartilhar convite <span aria-hidden="true">↗</span></button>
       <p class="share-feedback" role="status" aria-live="polite" data-share-feedback></p>
+      <button class="gift-buy-link" id="admin-open" hidden>Painel dos noivos</button>
     </section>
 
     <dialog class="pix-dialog" data-purchase aria-labelledby="purchase-title">
-      <h2 id="purchase-title">Já comprou?</h2>
-      <p class="pix-selected"><strong data-product></strong></p>
-      <p data-message role="status">Envie a mensagem pelo WhatsApp para avisar Hellen e Jean. Eles vão atualizar a lista após receber o aviso.</p>
-      <div class="purchase-actions">
-        <button type="button" class="gift-buy-link" data-cancel autofocus>Cancelar</button>
-        <button type="button" class="gift-pix-button" data-confirm>Avisar pelo WhatsApp</button>
-      </div>
+      <h2 id="purchase-title">Confirmar compra</h2>
+      <p class="pix-selected"><strong id="product"></strong></p>
+      <form class="pix-form" id="purchase-form">
+        <p>Confirme apenas se já comprou. O presente sairá da lista e só os noivos verão seu nome.</p>
+        <label>Seu nome<input name="guest" autocomplete="name" maxlength="60" required></label>
+        <div class="purchase-actions">
+          <button type="button" class="gift-buy-link" id="cancel">Cancelar</button>
+          <button class="gift-pix-button" id="confirm">Confirmar compra</button>
+        </div>
+      </form>
+      <p id="result" role="status"></p>
+      <button id="done" class="gift-buy-link" hidden>Fechar</button>
+    </dialog>
+
+    <dialog class="pix-dialog" id="admin" aria-labelledby="admin-title">
+      <h2 id="admin-title">Painel dos noivos</h2>
+      <form class="pix-form" id="login">
+        <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="pix-confirm-button">Entrar</button>
+      </form>
+      <p id="report" role="status"></p>
+      <div id="records"></div>
+      <button class="gift-buy-link" id="exit">Fechar</button>
     </dialog>
 
     <dialog class="pix-dialog" data-pix-dialog aria-labelledby="pix-dialog-title">
