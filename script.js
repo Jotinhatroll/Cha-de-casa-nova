@@ -1,336 +1,392 @@
 (() => {
   const productCatalog = [
   {
+    "id": "g01",
     "name": "Jogo De Jarra 1100ml Diamond + 4 ou 6 Taças 340ml Diamond Suco Agua Transparente Luxo",
     "url": "https://s.shopee.com.br/1LgZ4EuNde?share_channel_code=1",
     "image": "assets/presentes/g01.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g02",
     "name": "Jogo De Assadeira Forma de Bolo Retangular  Com 3 Peças - Padrão Tabuleiro Forma Para Biscoito, Forma de Rocombole",
     "url": "https://s.shopee.com.br/3B8DFgymr5?share_channel_code=1",
     "image": "assets/presentes/g02.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g03",
     "name": "Kit 3 Formas com Fundo Removível Antiaderente com Fundo Removível para torta Bolo",
     "url": "https://s.shopee.com.br/7facbyymWE?share_channel_code=1",
     "image": "assets/presentes/g03.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g04",
     "name": "Frigideira 24cm/28cm Antiaderente De Alumínio Revestimento Cerâmico Premium Funda Cabo Madeira Não Gruda",
     "url": "https://s.shopee.com.br/80DMrx0kRU?share_channel_code=1",
     "image": "assets/presentes/g04.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g05",
     "name": "Kit Colcha Cobre Leito Bouti Casal Dupla Face com Viés",
     "url": "https://s.shopee.com.br/60SITY0HJ5?share_channel_code=1",
     "image": "assets/presentes/g05.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g06",
     "name": "Conjunto Assadeira Marinex 1576 com Tampa Cinza 6 Peças",
     "url": "https://s.shopee.com.br/W7LvHC7nw?share_channel_code=1",
     "image": "assets/presentes/g06.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g07",
     "name": "KIT ESCORREDOR INOX ARROZ + MASSAS",
     "url": "https://s.shopee.com.br/7faccBKGOW?share_channel_code=1",
     "image": "assets/presentes/g07.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g08",
     "name": "Centrífuga De Salada Secador Verduras  Manual 4l",
     "url": "https://s.shopee.com.br/30on3izX1f?share_channel_code=1",
     "image": "assets/presentes/g08.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g09",
     "name": "Boleira de Vidro com Tampa Transparente Redonda para Bolos Tortas e Doces",
     "url": "https://s.shopee.com.br/80DT0wxQRH?share_channel_code=1",
     "image": "assets/presentes/g09.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g10",
     "name": "Kit Utensílios Ralador 4 Faces Amassador Batata Amassador Alho Descascador de Legumes em Aço Inox",
     "url": "https://s.shopee.com.br/5AtHdq5rDg?share_channel_code=1",
     "image": "assets/presentes/g10.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g11",
     "name": "Jogo 6 Canecas Café Chá Ryo Maresia 260ml Oxford Porcelanas",
     "url": "https://s.shopee.com.br/9V2Go9xw0Q?share_channel_code=1",
     "image": "assets/presentes/g11.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g12",
     "name": "Kit 2 Jarras De Vidro 1 Litro Com Tampa Suco Água Geladeira Transparente",
     "url": "https://s.shopee.com.br/7VHCQYm00C?share_channel_code=1",
     "image": "assets/presentes/g12.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g13",
     "name": "Jarra Vidro Canelada 1.4 Litros Tampa Inox Suco Chá Água Gelada Mesa  Presente Cozinha Luxo",
     "url": "https://s.shopee.com.br/5q8yRXDXB8?share_channel_code=1",
     "image": "assets/presentes/g13.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g14",
     "name": "Mixer 3 em 1 Elgin Turbo Chef 200W Preto Mixer de Mão com Triturador e Batedor 3 peças",
     "url": "https://s.shopee.com.br/2gBwfowQrY?share_channel_code=1",
     "image": "assets/presentes/g14.webp",
     "category": "Eletrodomésticos"
   },
   {
+    "id": "g15",
     "name": "Jogo Toalha de Banho 4 Peças 100% Algodão Grossa Felpuda Super Macia Excelente Absorção New Premier Habitat",
     "url": "https://s.shopee.com.br/1BN8uT6b2D?share_channel_code=1",
     "image": "assets/presentes/g15.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g16",
     "name": "Jogo De Toalha 4 Pçs Banho Rosto 100% Algodão Macia Felpuda Excelente Absorção Brisa Habitat",
     "url": "https://s.shopee.com.br/W7S7I3WXS?share_channel_code=1",
     "image": "assets/presentes/g16.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g17",
     "name": "Jogo De Cama 600 Fios 100% Algodão Queen 3 Peças",
     "url": "https://meli.la/1bEtLfF",
     "image": "https://http2.mlstatic.com/D_NQ_NP_737683-MLB86468614747_062025-O-jogo-de-cama-600-fios-100-algodo-queen-3-pecas.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g18",
     "name": "Jogo De Cama Lençol Casal 3pç C/ 2 Fronha 100% Algodão Malha",
     "url": "https://meli.la/2suqhtu",
     "image": "assets/presentes/g18.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g19",
     "name": "Edredom Sherpa Coberdrom Casal Queen Cobertor Grande Grosso Cor Azul-marinho Desenho Do Tecido Liso LuckBaby",
     "url": "https://meli.la/18AAaMV",
     "image": "assets/presentes/g19.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g20",
     "name": "Cobre Leito Casal Microfibra Verona 150 Fios com 2 Porta-Travesseiros",
     "url": "https://meli.la/1nU7nFv",
     "image": "assets/presentes/g20.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g21",
     "name": "Jogo De Panelas Antiaderentes 10 Peças Baunilha Nacional",
     "url": "https://meli.la/1hZDeg2",
     "image": "assets/presentes/g21.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g22",
     "name": "Panela De Pressão 4,5l Tramontina Vancouver Effect 20591-720 Cor Vermelho",
     "url": "https://meli.la/1EM8eoc",
     "image": "assets/presentes/g22.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g23",
     "name": "Conjunto Panelas Francesas Genebra 12 Peças Inox E Vidro Prata/vidro",
     "url": "https://meli.la/2uQTmfb",
     "image": "assets/presentes/g23.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g24",
     "name": "Panela de Pressão 4,5L Alumínio Globo Cinza 22cm Alças Silicone",
     "url": "https://meli.la/1ZzFCRr",
     "image": "assets/presentes/g24.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g25",
     "name": "Jogo Talheres Faqueiro Tramontina Aço Inox 24 Peças Buzios I",
     "url": "https://meli.la/2Las9Hm",
     "image": "assets/presentes/g25.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g26",
     "name": "Faqueiro 20 Peças Leme Preto Tramontina",
     "url": "https://meli.la/1qfu2ko",
     "image": "assets/presentes/g26.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g27",
     "name": "Kit 6 Copos Oca Nadir 300ml Vidro para Água e Suco",
     "url": "https://meli.la/1bUfWQ9",
     "image": "assets/presentes/g27.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g28",
     "name": "Jogo 6 Copos 300ML Grande Vidro Grosso Diamond Resistente Transparente Kit para Drink Água Suco Restaurante Diamante Sólar",
     "url": "https://meli.la/1aXzrEk",
     "image": "assets/presentes/g28.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g29",
     "name": "Conjunto 6 Xic Pires Ryo Maresia Off White Marrom 220ml Oxford",
     "url": "https://meli.la/1pn8QPx",
     "image": "assets/presentes/g29.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g30",
     "name": "Jogo Facas Tramontina Kit Conjunto Faca Cozinha Churrasco 4p",
     "url": "https://meli.la/1SBCSmq",
     "image": "assets/presentes/g30.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g31",
     "name": "Jogo De Facas Faqueiro 9 Peças Plenus Aço Inox Tramontina",
     "url": "https://meli.la/1Z9E1Rg",
     "image": "assets/presentes/g31.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g32",
     "name": "Kit 5 Panos De Copa Atoalhado Felpudo 100% Algodão Colorido",
     "url": "https://meli.la/1Ztte5g",
     "image": "assets/presentes/g32.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g33",
     "name": "Kit 6 Jogo Americano Redondo Sousplat Supla Mesa Posta 39cm",
     "url": "https://meli.la/1igNuPF",
     "image": "assets/presentes/g33.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g34",
     "name": "Jogo Kit 4 Utensílios Cozinha Inox Colher Escumadeira Concha Prateado",
     "url": "https://meli.la/1AH8YWg",
     "image": "assets/presentes/g34.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g35",
     "name": "Kit Conjunto 19 Pçs De Utensílios Facas Silicone e Plástico Cozinha Jogo Completo Batedeira Colher Pegador",
     "url": "https://s.shopee.com.br/AAHxfIcV9l?share_channel_code=1",
     "image": "assets/presentes/g35.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g36",
     "name": "Conjunto Bowls de Inox Electrolux com Tampa Plástica 3 Peças",
     "url": "https://s.shopee.com.br/5q8yVMaaft?share_channel_code=1",
     "image": "assets/presentes/g36.webp",
     "category": "Organização e utilidades"
   },
   {
+    "id": "g37",
     "name": "Kit Potes Herméticos Porta Mantimentos Acrílico Empilháveis Quadrado Resistente Cozinha Dispensa",
     "url": "https://s.shopee.com.br/2BFg8e1HAC?share_channel_code=1",
     "image": "assets/presentes/g37.webp",
     "category": "Organização e utilidades"
   },
   {
+    "id": "g38",
     "name": "Kit 5/ kit 10 Potes de Vidro 640ml Hermético Marmita Fit com Tampa 4 Travas Oliver Home",
     "url": "https://s.shopee.com.br/9060HGMW38?share_channel_code=1",
     "image": "assets/presentes/g38.webp",
     "category": "Organização e utilidades"
   },
   {
+    "id": "g39",
     "name": "Kit 2 Tabua de Carne Churrasco Corte Legumes Frutas Antibacteriana Geométrico",
     "url": "https://meli.la/2fXJtH6",
     "image": "assets/presentes/g39.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g40",
     "name": "Jogo De Toalha Banho 4 peças 100 Algodão 400 gr/m Loft Camesa",
     "url": "https://meli.la/1rrfMsg",
     "image": "https://http2.mlstatic.com/D_NQ_NP_955466-MLU73885434399_012024-O.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g41",
     "name": "Kit Tapetes De Cozinha Rústico 3 Peças Jogo Listrado 100% Algodão Natural Lavável Decorativo",
     "url": "https://meli.la/18mWLJY",
     "image": "assets/presentes/g41.webp",
     "category": "Cama, mesa e banho"
   },
   {
+    "id": "g42",
     "name": "Aspirador De Pó e Água Wap Gtw 10 Compacto 1400w 10 Litros Amarelo",
     "url": "https://meli.la/2Xnpqby",
     "image": "assets/presentes/g42.webp",
     "category": "Eletrodomésticos"
   },
   {
+    "id": "g43",
     "name": "Aparelho de Jantar Tramontina Floralis Porcelana 20 peças",
     "url": "https://meli.la/2ixcQ34",
     "image": "assets/presentes/g43.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g44",
     "name": "Pote Hermético 1,5L Porta Pão Bolo Organizador Cozinha Alimento mais Fofo Fresco Compacto e Empilhavel",
     "url": "https://s.shopee.com.br/W7SAQm8ux?share_channel_code=1",
     "image": "assets/presentes/g44.webp",
     "category": "Organização e utilidades"
   },
   {
+    "id": "g45",
     "name": "haosin Kit 3 Potes Herméticos Organizadores de Geladeira – 6.2L + 3L + 1.15L p/ Alimentos e Vegetais",
     "url": "https://s.shopee.com.br/7pu2tyW0yZ?share_channel_code=1",
     "image": "assets/presentes/g45.webp",
     "category": "Organização e utilidades"
   },
   {
+    "id": "g46",
     "name": "Conjunto de Assadeiras Retangular Nadir Sempre em Vidro 2 Peças",
     "url": "https://s.shopee.com.br/4fx18e4wY7?share_channel_code=1",
     "image": "assets/presentes/g46.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g47",
     "name": "Formas de Pudim Nº 18, 20 e 22 BoloTubo/Cone Aluminio Bolo Vulcão Suiço com furo",
     "url": "https://s.shopee.com.br/4LKAk41DAS?share_channel_code=1",
     "image": "assets/presentes/g47.webp",
     "category": "Cozinha e preparo"
   },
   {
+    "id": "g48",
     "name": "Capa Protetora Para Maquina de Lavar Roupas Zíper Preta Flanelada Brastemp Electrolux Consul",
     "url": "https://s.shopee.com.br/20wFxp05F5?share_channel_code=1",
     "image": "assets/presentes/g48.webp",
     "category": "Organização e utilidades"
   },
   {
+    "id": "g49",
     "name": "Organizador de Armário de Cozinha kit com 5 Organizadores",
     "url": "https://s.shopee.com.br/9pf7IOA9Rj?share_channel_code=1",
     "image": "assets/presentes/g49.webp",
     "category": "Organização e utilidades"
   },
   {
+    "id": "g50",
     "name": "Jogo De Copos 6 Peças De Vidro Cameratta Canelado 420ml Suco Agua",
     "url": "https://s.shopee.com.br/qkIZuP86U?share_channel_code=1",
     "image": "assets/presentes/g50.webp",
     "category": "Mesa e servir"
   },
   {
+    "id": "g51",
     "name": "Liquidificador Oster Oliq520 Preto de 1,8L 1250W Jarra De Vidro e Laminas em Inox",
     "url": "https://meli.la/1qFC2uS",
     "image": "assets/presentes/g51.webp",
     "category": "Eletrodomésticos"
   },
   {
+    "id": "g52",
     "name": "Batedeira Planetária Philco 900W 5L Preta 12 Velocidades Turbo PBP90A",
     "url": "https://meli.la/2wD9qhw",
     "image": "assets/presentes/g52.webp",
     "category": "Eletrodomésticos"
   },
   {
+    "id": "g53",
     "name": "Cafeteira Elétrica Dolce Arome Digital, Mondial, 800W - C-44-32X-SDI",
     "url": "https://meli.la/28qKStC",
     "image": "assets/presentes/g53.webp",
     "category": "Eletrodomésticos"
   },
   {
+    "id": "g54",
     "name": "Kit Para Churrasco Tramontina Plenus com 3 Peças",
     "url": "https://meli.la/2UqBuy2",
     "image": "assets/presentes/g54.webp",
     "category": "Churrasco e área gourmet"
   },
   {
+    "id": "g55",
     "name": "Grill Sanduicheira Cadence SAN400 Elétrica",
     "url": "https://meli.la/2faujD2",
     "image": "assets/presentes/g55.webp",
     "category": "Eletrodomésticos"
   },
   {
+    "id": "g56",
     "name": "Ferro a Vapor Philips Walita Série 2000 DST2020/32 1400W Lilás 127V",
     "url": "https://meli.la/1B3dhm5",
     "image": "assets/presentes/g56.webp",
@@ -394,7 +450,12 @@
     pixButton.setAttribute('aria-describedby', title.id);
     pixButton.dataset.pixGift = product.name;
     pixButton.textContent = 'Pix + WhatsApp';
-    actions.append(buyLink, pixButton);
+    const purchased = document.createElement('button');
+    purchased.type = 'button';
+    purchased.className = 'gift-buy-link gift-purchased';
+    purchased.dataset.product = product.id;
+    purchased.textContent = 'Já comprei';
+    actions.append(buyLink, pixButton, purchased);
     card.append(link, actions);
     return card;
   }
@@ -459,7 +520,7 @@
       const cards = products.map(product => {
         const card = createProductCard(product, number++);
         grid.append(card);
-        return { card, name: product.name };
+        return { card, name: product.name, id: product.id };
       });
       section.append(heading, grid);
       sections.push({ section, count, cards });
@@ -471,6 +532,33 @@
     empty.textContent = 'Todos os presentes já foram escolhidos. Obrigado pelo carinho!';
     empty.hidden = true;
     groupsRoot.append(empty);
+
+    let manual = {};
+    let confirmed = new Set();
+    function renderAvailability() {
+    let available = 0;
+      for (const { section, count, cards } of sections) {
+        let total = 0;
+        for (const { card, name, id } of cards) {
+          const taken = manual[name] === true || confirmed.has(id);
+          if (card.hidden !== taken) card.hidden = taken;
+          if (taken && card === selectedCard && pixDialog.open) pixDialog.close();
+          if (!taken) total++;
+        }
+        const label = total + (total === 1 ? ' item' : ' itens');
+        if (count.textContent !== label) count.textContent = label;
+        section.hidden = total === 0;
+        available += total;
+      }
+      empty.hidden = available > 0;
+    }
+
+    import('./presentes.js').then(({ start }) => start(productCatalog, ids => {
+      confirmed = ids;
+      renderAvailability();
+    }, name => manual[name] === true)).catch(() => {
+      document.querySelector('[data-alert]').textContent = 'Confirmações indisponíveis. Tente novamente mais tarde.';
+    });
 
     let updating = false;
     async function refreshGifts() {
@@ -487,21 +575,8 @@
             !Object.values(status).every(value => typeof value === 'boolean')) {
           throw new Error('Lista inválida');
         }
-        let available = 0;
-        for (const { section, count, cards } of sections) {
-          let total = 0;
-          for (const { card, name } of cards) {
-            const taken = status[name] === true;
-            if (card.hidden !== taken) card.hidden = taken;
-            if (taken && card === selectedCard && pixDialog.open) pixDialog.close();
-            if (!taken) total++;
-          }
-          const label = total + (total === 1 ? ' item' : ' itens');
-          if (count.textContent !== label) count.textContent = label;
-          section.hidden = total === 0;
-          available += total;
-        }
-        empty.hidden = available > 0;
+        manual = status;
+        renderAvailability();
       } catch (error) {
         console.warn('Não foi possível atualizar os presentes.', error);
       } finally {
