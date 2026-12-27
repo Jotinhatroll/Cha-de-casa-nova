@@ -159,9 +159,29 @@ export async function start(products, update, isManual) {
           details.textContent = name + ' · ' + time.toDate().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
           undo.textContent = 'Desfazer';
           undo.className = 'gift-buy-link';
-          undo.onclick = async () => {
-            if (!window.confirm('Devolver à lista o presente “' + title.textContent + '”?')) return;
-            undo.disabled = true;
+          const actions = document.createElement('div');
+          actions.className = 'purchase-actions';
+          const cancel = document.createElement('button');
+          cancel.className = 'gift-buy-link';
+          cancel.textContent = 'Cancelar';
+          const restore = document.createElement('button');
+          restore.className = 'gift-pix-button';
+          restore.textContent = 'Devolver à lista';
+          const status = document.createElement('p');
+          status.setAttribute('role', 'status');
+          undo.onclick = () => {
+            status.textContent = 'Desfazer esta confirmação de compra?';
+            actions.replaceChildren(cancel, restore);
+            cancel.focus();
+          };
+          cancel.onclick = () => {
+            status.textContent = '';
+            actions.replaceChildren(undo);
+            undo.focus();
+          };
+          restore.onclick = async () => {
+            restore.disabled = cancel.disabled = true;
+            status.textContent = 'Desfazendo…';
             try {
               await api.runTransaction(db, async tx => {
                 const latest = await tx.get(record.ref);
@@ -169,12 +189,16 @@ export async function start(products, update, isManual) {
                 tx.delete(record.ref);
                 tx.delete(ref('escolhidos',record.id));
               });
-            } catch {
-              if (generation === current) report.textContent = 'Não foi possível desfazer. Confira a lista.';
-              undo.disabled = false;
+              status.textContent = 'Confirmação desfeita.';
+            } catch (error) {
+              status.textContent = error.code === 'permission-denied'
+                ? 'Acesso negado. Confira a conta e as regras do Firestore.'
+                : 'Não foi possível desfazer. Confira a conexão e tente novamente.';
+              restore.disabled = cancel.disabled = false;
             }
           };
-          row.append(title,details,undo);
+          actions.append(undo);
+          row.append(title, details, status, actions);
           records.append(row);
         }
       }, denied);
