@@ -453,6 +453,7 @@
     const purchased = document.createElement('button');
     purchased.type = 'button';
     purchased.className = 'gift-buy-link gift-purchased';
+    purchased.setAttribute('aria-describedby', title.id);
     purchased.dataset.product = product.id;
     purchased.textContent = 'Já comprei';
     actions.append(buyLink, pixButton, purchased);
@@ -536,7 +537,7 @@
     let manual = {};
     let confirmed = new Set();
     function renderAvailability() {
-    let available = 0;
+      let available = 0;
       for (const { section, count, cards } of sections) {
         let total = 0;
         for (const { card, name, id } of cards) {
@@ -551,6 +552,10 @@
         available += total;
       }
       empty.hidden = available > 0;
+      const summary = document.querySelector('[data-available]');
+      const label = available === 1 ? '1 ideia disponível' : available + ' ideias disponíveis';
+      if (summary.textContent !== label) summary.textContent = label;
+      summary.parentElement.hidden = available === 0;
     }
 
     import('./presentes.js').then(({ start }) => start(productCatalog, ids => {

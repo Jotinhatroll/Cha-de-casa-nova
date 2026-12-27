@@ -12,7 +12,9 @@ const finish = text => {
 
 export async function start(products, update, isManual) {
   const catalog = new Map(products.map(p => [p.id, p.name]));
-  const config = await (await fetch('firebase-config.json', {cache:'no-store'})).json();
+  const config = await fetch('firebase-config.json', {cache:'no-store'})
+    .then(response => response.ok ? response.json() : {})
+    .catch(() => ({}));
   let selected, ready = false, taken = new Set();
   const offline = 'Sem conexão com a lista. Tente novamente antes de comprar.';
   const dialogClose = () => dialog.close();
@@ -32,19 +34,26 @@ export async function start(products, update, isManual) {
     el('done').hidden = true;
     show('');
     dialog.showModal();
-    if (!config.projectId) {
-      finish('As confirmações pelo site ainda não estão ativas. Avise os noivos pelo WhatsApp.');
-      const link = document.createElement('a');
-      link.href = 'https://wa.me/5516981492681?text=' + encodeURIComponent('Já comprei o presente: ' + catalog.get(selected));
-      link.className = 'gift-buy-link';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Avisar pelo WhatsApp';
-      el('result').append(document.createElement('br'), link);
-    } else if (!ready) finish(offline);
+    if (isManual(catalog.get(selected)) || taken.has(selected)) finish('Este presente já foi confirmado.');
+    else if (config.projectId && !ready) finish(offline);
     else form.elements.guest.focus();
   });
-  if (!config.projectId) return;
+
+  if (!config.projectId) {
+    form.querySelector('p').textContent = 'Envie o aviso pelo WhatsApp para os noivos retirarem o presente da lista. A atualização é manual.';
+    el('confirm').textContent = 'Avisar pelo WhatsApp';
+    form.onsubmit = event => {
+      event.preventDefault();
+      const name = form.elements.guest.value.trim();
+      if (!name) return show('Informe seu nome.');
+      const product = catalog.get(selected);
+      if (isManual(product)) return finish('Este presente já foi confirmado.');
+      const message = `Olá, Hellen e Jean! Sou ${name}. Já comprei o presente: ${product}. Podem atualizar a lista?`;
+      window.open('https://wa.me/5516981492681?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+      finish('Conclua o envio da mensagem no WhatsApp para avisar os noivos.');
+    };
+    return;
+  }
   warn.textContent = 'Atualizando a lista…';
   const sdk = 'https://www.gstatic.com/firebasejs/11.10.0/firebase-';
   const [{ initializeApp }, store] = await Promise.all([import(sdk+'app.js'), import(sdk+'firestore.js')]);
@@ -68,6 +77,7 @@ export async function start(products, update, isManual) {
     event.preventDefault();
     const name = form.elements.guest.value.trim();
     if (!name) return show('Informe seu nome.');
+    if (isManual(catalog.get(selected)) || taken.has(selected)) return finish('Este presente já foi confirmado.');
     if (!ready || !navigator.onLine) return show(offline);
     if (el('confirm').disabled) return;
     const id = selected;
