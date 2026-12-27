@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#e7e2ef">
   <meta name="description" content="Convite para o chá de casa nova de Hellen e Jean.">
   <title>Chá de Casa Nova · Hellen &amp; Jean</title>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+  <link rel="preload" href="assets/fontes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -50,23 +51,52 @@
     <section class="content-section gifts-section" id="presentes" aria-labelledby="gifts-title">
       <p class="section-kicker">UM CARINHO PARA O NOSSO COMEÇO</p>
       <h2 id="gifts-title">Sugestões para o lar</h2>
-      <p class="section-intro">Sua presença já é o melhor presente. Se desejar nos presentear, reunimos 56 ideias com acesso direto aos produtos.</p>
+      <p class="section-intro">Sua presença já é o melhor presente. <span>Temos <span data-available>56 ideias disponíveis</span> com acesso direto aos produtos.</span></p>
       <aside class="delivery-card" aria-labelledby="delivery-title">
         <div class="delivery-copy">
           <p class="section-kicker">PARA COMPRAS PELOS LINKS DAS LOJAS</p>
           <h3 id="delivery-title">Endereço para entrega</h3>
-          <address>Rua Bastilha, Qd. 47, Lt. 15<br>Campos Elísios<br>CEP: 74959-042<br><span><strong>Referência:</strong> portão preto, muro cinza.</span></address>
+          <address data-address>Rua Bastilha, Qd. 47, Lt. 15<br>Campos Elísios<br>CEP: 74959-042<br><span><strong>Referência:</strong> portão preto, muro cinza.</span></address>
         </div>
         <div class="delivery-action">
           <button class="delivery-copy-button" type="button" data-copy-address>Copiar endereço</button>
           <p class="delivery-feedback" role="status" aria-live="polite" data-address-feedback></p>
         </div>
       </aside>
+      <p data-alert role="status"></p>
       <div class="gift-groups" data-gift-groups></div>
-            <div class="closing-quote">“Sim, coisas grandiosas fez o Senhor por nós; por isso estamos alegres.”<span>Salmos 126:3</span></div>
-      <button class="share-button" type="button" data-share>Compartilhar convite <span aria-hidden="true">↗</span></button>
+      <div class="closing-quote">“Sim, coisas grandiosas fez o Senhor por nós; por isso estamos alegres.”<span>Salmos 126:3</span></div>
+      <button class="share-button" type="button" data-share>Compartilhar convite</button>
       <p class="share-feedback" role="status" aria-live="polite" data-share-feedback></p>
+      <button class="gift-buy-link" id="admin-open" hidden>Painel dos noivos</button>
     </section>
+
+    <dialog class="pix-dialog" data-purchase aria-labelledby="purchase-title">
+      <h2 id="purchase-title">Confirmar compra</h2>
+      <p class="pix-selected"><strong id="product"></strong></p>
+      <form class="pix-form" id="purchase-form">
+        <p>Confirme apenas se já comprou. O presente sairá da lista e só os noivos verão seu nome.</p>
+        <label>Seu nome<input name="guest" autocomplete="name" maxlength="60" required></label>
+        <div class="purchase-actions">
+          <button type="button" class="gift-buy-link" id="cancel">Cancelar</button>
+          <button class="gift-pix-button" id="confirm">Confirmar compra</button>
+        </div>
+      </form>
+      <p id="result" role="status"></p>
+      <button id="done" class="gift-buy-link" hidden>Fechar</button>
+    </dialog>
+
+    <dialog class="pix-dialog" id="admin" aria-labelledby="admin-title">
+      <h2 id="admin-title">Painel dos noivos</h2>
+      <form class="pix-form" id="login">
+        <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="pix-confirm-button">Entrar</button>
+      </form>
+      <p id="report" role="status"></p>
+      <div id="records"></div>
+      <button class="gift-buy-link" id="exit">Fechar</button>
+    </dialog>
 
     <dialog class="pix-dialog" data-pix-dialog aria-labelledby="pix-dialog-title">
       <button class="pix-close" type="button" data-pix-close aria-label="Fechar">×</button>
@@ -74,16 +104,16 @@
       <h2 id="pix-dialog-title">Presentear com Pix</h2>
       <p class="pix-selected">Presente escolhido: <strong data-pix-gift-name></strong></p>
       <div class="pix-whatsapp-reminder" role="note"><span aria-hidden="true">!</span><p><strong>ATENÇÃO</strong><br>Depois de fazer o Pix, mande uma mensagem pelo WhatsApp dizendo qual presente escolheu, para atualizarmos a lista.</p></div>
-      <div class="pix-qr-frame"><img class="pix-qr-image" src="assets/pix-qr.png" alt="QR Code Pix para transferir para Jean Vitor dos Santos"></div>
+      <div class="pix-qr-frame"><img class="pix-qr-image" src="assets/pix-qr.png" width="800" height="800" loading="lazy" decoding="async" alt="QR Code Pix para transferir para Jean Vitor dos Santos"></div>
       <div class="pix-key-box">
-        <div><span>Chave Pix</span><code>16981492681</code></div>
+        <div><span>Chave Pix</span><code data-pix-key>16981492681</code></div>
         <button class="pix-copy-button" type="button" data-copy-pix>Copiar chave</button>
       </div>
       <p class="pix-feedback" role="status" aria-live="polite" data-pix-feedback></p>
       <form class="pix-form" data-pix-form>
         <label>Seu nome<input type="text" autocomplete="name" required data-pix-name></label>
         <label>Valor transferido (opcional)<input type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 80,00" data-pix-amount></label>
-        <button class="pix-confirm-button" type="submit">Avisar pelo WhatsApp <span aria-hidden="true">↗</span></button>
+        <button class="pix-confirm-button" type="submit">Avisar pelo WhatsApp</button>
       </form>
       <p class="pix-disclaimer">O Pix é feito diretamente no app do seu banco. Este convite não processa nem confirma o pagamento automaticamente; os noivos conferem a transferência.</p>
     </dialog>
